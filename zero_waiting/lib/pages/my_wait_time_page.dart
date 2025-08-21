@@ -148,7 +148,7 @@ class _WeeklyBarChart extends StatelessWidget {
     final maxVal = 10.0; // 스케일 고정
 
     return SizedBox(
-      height: 220,
+      height: 240,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: List.generate(data.length, (i) {

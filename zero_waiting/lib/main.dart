@@ -8,6 +8,8 @@ import 'pages/my_meals_page.dart';
 import 'pages/my_page.dart';
 import 'pages/my_wait_time_page.dart';
 import 'pages/menu_detail_page.dart';
+import 'pages/nfc_select_page.dart';
+import 'pages/nfc_end_page.dart';
 import 'widgets/zero_bottom_nav.dart';
 
 void main() => runApp(const ZeroWaitingApp());
@@ -40,6 +42,8 @@ class ZeroWaitingApp extends StatelessWidget {
         '/menu-detail': (_) => const MenuDetailPage(),
         // '/select-done' : (_) => const SelectDonePage(),
         '/wait-rank': (_) => const WaitRankPage(),
+        '/nfc-select': (_) => const NfcSelectPage(), // ← NFC 태그/선택 화면
+        '/nfc-end': (context) => const NfcEndPage(),
       },
     );
   }

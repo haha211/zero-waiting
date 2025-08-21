@@ -41,33 +41,64 @@ class MyMealsPage extends StatelessWidget {
           children: [
             const Text(
               '오늘 식사한 메뉴에요',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
+              style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800),
             ),
             const SizedBox(height: 12),
 
             // 이미지 플레이스홀더 카드
+            // 이미지 카드 (forkrice.jpg 적용)
             AspectRatio(
               aspectRatio: 16 / 9,
-              child: Container(
-                decoration: BoxDecoration(
-                  color: const Color(0xFFF3F4F6),
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: Colors.black26, width: 1),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(16),
+                child: Image.asset(
+                  'assets/images/forkrice.jpg',
+                  fit: BoxFit.cover,
+                  errorBuilder:
+                      (_, __, ___) => Container(
+                        color: const Color(0xFFF3F4F6),
+                        alignment: Alignment.center,
+                        child: const Icon(
+                          Icons.image_not_supported_outlined,
+                          color: Colors.black26,
+                          size: 40,
+                        ),
+                      ),
                 ),
-                child: CustomPaint(painter: _PlaceholderX()),
               ),
             ),
-            const SizedBox(height: 10),
-            Align(
-              alignment: Alignment.centerLeft,
+            Center(
               child: TextButton(
                 onPressed: () {},
                 style: TextButton.styleFrom(
-                  padding: EdgeInsets.zero,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 8,
+                  ),
                   foregroundColor: Colors.black,
                   textStyle: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700,
+                    fontSize: 18, // ← 글자 크기 업(기존 16)
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: -0.2,
+                  ),
+                ),
+                child: const Text('돼지목살덮밥'),
+              ),
+            ),
+            // 상세보기 버튼: 가운데 정렬 + 글자 크기/두께 업
+            Center(
+              child: TextButton(
+                onPressed: () {},
+                style: TextButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 8,
+                  ),
+                  foregroundColor: Colors.black,
+                  textStyle: const TextStyle(
+                    fontSize: 18, // ← 글자 크기 업(기존 16)
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: -0.2,
                   ),
                 ),
                 child: const Text('상세보기'),
@@ -171,7 +202,7 @@ class _SectionTitle extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       text,
-      style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900),
+      style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w900),
     );
   }
 }

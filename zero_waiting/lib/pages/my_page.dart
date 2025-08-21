@@ -110,11 +110,26 @@ class _MyPageState extends State<MyPage> {
             _SectionCard(
               child: Column(
                 children: const [
-                  _HistoryTile(date: '8/13', title: '돼지목살덮밥', wait: '7분'),
+                  _HistoryTile(
+                    date: '8/13',
+                    title: '돼지목살덮밥',
+                    wait: '7분',
+                    imagePath: 'assets/images/forkrice.jpg',
+                  ),
                   Divider(height: 1),
-                  _HistoryTile(date: '8/12', title: '알리오올리오', wait: '10분'),
+                  _HistoryTile(
+                    date: '8/12',
+                    title: '알리오올리오',
+                    wait: '10분',
+                    imagePath: 'assets/images/pasta.jpg',
+                  ),
                   Divider(height: 1),
-                  _HistoryTile(date: '8/11', title: '판메밀국수&모듬카츠', wait: '4분'),
+                  _HistoryTile(
+                    date: '8/11',
+                    title: '판메밀국수&모듬카츠',
+                    wait: '4분',
+                    imagePath: 'assets/images/soba_katsu.jpg',
+                  ),
                 ],
               ),
               footer: _MoreButton(text: '전체 보기', onTap: () {}),
@@ -139,39 +154,39 @@ class _MyPageState extends State<MyPage> {
             const SizedBox(height: 22),
 
             // ── 알림 및 설정 ────────────────────────────────────────────
-            const _SectionTitle('알림 및 설정'),
-            const SizedBox(height: 10),
-            _SectionCard(
-              child: Column(
-                children: [
-                  _SettingSwitch(
-                    title: '공지/이벤트 알림',
-                    value: pushNotice,
-                    onChanged: (v) => setState(() => pushNotice = v),
-                  ),
-                  const Divider(height: 1),
-                  _SettingSwitch(
-                    title: '혼잡도 푸시 알림',
-                    subtitle: '점심 시간 혼잡/원활 알림 받기',
-                    value: pushCongestion,
-                    onChanged: (v) => setState(() => pushCongestion = v),
-                  ),
-                  const Divider(height: 1),
-                  _SettingSwitch(
-                    title: '자동 로그인',
-                    value: autoLogin,
-                    onChanged: (v) => setState(() => autoLogin = v),
-                  ),
-                  const Divider(height: 1),
-                  _SettingSwitch(
-                    title: '다크 모드',
-                    value: darkMode,
-                    onChanged: (v) => setState(() => darkMode = v),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 22),
+            // const _SectionTitle('알림 및 설정'),
+            // const SizedBox(height: 10),
+            // _SectionCard(
+            //   child: Column(
+            //     children: [
+            //       _SettingSwitch(
+            //         title: '공지/이벤트 알림',
+            //         value: pushNotice,
+            //         onChanged: (v) => setState(() => pushNotice = v),
+            //       ),
+            //       const Divider(height: 1),
+            //       _SettingSwitch(
+            //         title: '혼잡도 푸시 알림',
+            //         subtitle: '점심 시간 혼잡/원활 알림 받기',
+            //         value: pushCongestion,
+            //         onChanged: (v) => setState(() => pushCongestion = v),
+            //       ),
+            //       const Divider(height: 1),
+            //       _SettingSwitch(
+            //         title: '자동 로그인',
+            //         value: autoLogin,
+            //         onChanged: (v) => setState(() => autoLogin = v),
+            //       ),
+            //       const Divider(height: 1),
+            //       _SettingSwitch(
+            //         title: '다크 모드',
+            //         value: darkMode,
+            //         onChanged: (v) => setState(() => darkMode = v),
+            //       ),
+            //     ],
+            //   ),
+            // ),
+            // const SizedBox(height: 22),
 
             // ── 고객지원 ────────────────────────────────────────────────
             const _SectionTitle('고객지원'),
@@ -325,10 +340,13 @@ class _HistoryTile extends StatelessWidget {
   final String date;
   final String title;
   final String wait;
+  final String imagePath; // ✅ 추가
+
   const _HistoryTile({
     required this.date,
     required this.title,
     required this.wait,
+    required this.imagePath, // ✅ 추가
   });
 
   @override
@@ -336,19 +354,28 @@ class _HistoryTile extends StatelessWidget {
     return ListTile(
       dense: true,
       contentPadding: EdgeInsets.zero,
-      leading: Container(
-        width: 36,
-        height: 36,
-        decoration: BoxDecoration(
-          color: Colors.grey.shade200,
-          borderRadius: BorderRadius.circular(8),
+      leading: ClipRRect(
+        borderRadius: BorderRadius.circular(8),
+        child: Image.asset(
+          imagePath,
+          width: 36,
+          height: 36,
+          fit: BoxFit.cover,
+          errorBuilder:
+              (_, __, ___) => Container(
+                width: 36,
+                height: 36,
+                color: Colors.grey.shade200,
+                child: const Icon(Icons.image_outlined, color: Colors.black26),
+              ),
         ),
-        child: const Icon(Icons.image_outlined, color: Colors.black26),
       ),
       title: Text(title, style: const TextStyle(fontWeight: FontWeight.w700)),
       subtitle: Text(date),
       trailing: Text(wait, style: const TextStyle(fontWeight: FontWeight.w800)),
-      onTap: () {}, // 상세 연결 가능
+      onTap: () {
+        // 상세 페이지 이동 가능
+      },
     );
   }
 }
